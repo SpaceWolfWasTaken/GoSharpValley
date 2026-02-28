@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bcca6hsa3s1ox"]
+
+[ext_resource type="Script" uid="uid://ccbfro88vfpyv" path="res://scripts/Tree.cs" id="1_5qchx"]
+[ext_resource type="Texture2D" uid="uid://d3pi6mohcmq4p" path="res://graphics/plants/tree.png" id="1_r6wkp"]
+[ext_resource type="PackedScene" uid="uid://74h8xnsmnbhw" path="res://scenes/effects/flash_sprite_2d.tscn" id="2_7yu6v"]
+[ext_resource type="Shader" uid="uid://dpn7cf6vwwc3" path="res://shaders/flash.tres" id="3_mbbxw"]
+[ext_resource type="Texture2D" uid="uid://dyxbmdangl8xx" path="res://graphics/plants/stump.png" id="5_mbbxw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5qchx"]
+radius = 9.0
+height = 22.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mbbxw"]
+resource_local_to_scene = true
+shader = ExtResource("3_mbbxw")
+shader_parameter/ColorParameter = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
+
+[node name="Tree" type="StaticBody2D" unique_id=1334548126 groups=["Objects"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_5qchx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=691979096]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_5qchx")
+
+[node name="Stump" type="Sprite2D" parent="." unique_id=1982404854]
+visible = false
+position = Vector2(0, 10.5)
+texture = ExtResource("5_mbbxw")
+
+[node name="FlashSprite2D" parent="." unique_id=809166048 instance=ExtResource("2_7yu6v")]
+material = SubResource("ShaderMaterial_mbbxw")
+texture = ExtResource("1_r6wkp")
+hframes = 2
+frame = 1
+
+[node name="AppleSpawnPositions" type="Node2D" parent="." unique_id=1476156806]
+
+[node name="Marker2D" type="Marker2D" parent="AppleSpawnPositions" unique_id=1910357906]
+position = Vector2(-5, 4)
+
+[node name="Marker2D2" type="Marker2D" parent="AppleSpawnPositions" unique_id=1970065478]
+position = Vector2(2, 6)
+
+[node name="Marker2D3" type="Marker2D" parent="AppleSpawnPositions" unique_id=460148445]
+position = Vector2(7, 2)
+
+[node name="Marker2D4" type="Marker2D" parent="AppleSpawnPositions" unique_id=542090734]
+position = Vector2(9, -5)
+
+[node name="Marker2D5" type="Marker2D" parent="AppleSpawnPositions" unique_id=1737435682]
+position = Vector2(2, -9)
+
+[node name="Marker2D6" type="Marker2D" parent="AppleSpawnPositions" unique_id=217394301]
+position = Vector2(-4, -6)
+
+[node name="Marker2D7" type="Marker2D" parent="AppleSpawnPositions" unique_id=348699396]
+position = Vector2(-9, 0)
+
+[node name="Apples" type="Node2D" parent="." unique_id=1546670914]

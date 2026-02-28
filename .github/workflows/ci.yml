@@ -1,0 +1,106 @@
+name: "Game Release"
+on: 
+  push:
+    tags:
+        "v*"
+env:
+  GODOT_VERSION: 4.6.1
+  EXPORT_NAME: godew-valley
+permissions:
+  contents: write
+jobs:
+  export-windows:
+    name: Windows Export
+    runs-on: ubuntu-latest
+    container:
+      image: docker://barichello/godot-ci:mono-4.6.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup
+        run: |
+            mkdir -v -p ~/.local/share/godot/export_templates/
+            mkdir -v -p ~/.config/
+            mv /root/.config/godot ~/.config/godot
+            mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono
+      - name: Windows Build
+        run: |
+          VERSION=${{github.ref_name}}
+          mkdir -v -p build/windows
+          godot -v --headless --export-release "Windows Desktop" ./build/windows/$EXPORT_NAME.exe
+          cd build/windows
+          zip -r ../windows-${VERSION}.zip  .
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: ./build/windows-${{github.ref_name}}.zip
+  export-mac:
+    if: vars.BUILDMAC == 'true'
+    name: Mac Export
+    runs-on: ubuntu-latest
+    container:
+      image: docker://barichello/godot-ci:mono-4.6.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup
+        run: |
+            mkdir -v -p ~/.local/share/godot/export_templates/
+            mkdir -v -p ~/.config/
+            mv /root/.config/godot ~/.config/godot
+            mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono
+      - name: Mac Build
+        run: |
+          VERSION=${{github.ref_name}}
+          mkdir -v -p build/mac
+          godot -v --headless --export-release "macOS" ./build/mac/$EXPORT_NAME.zip
+          cd build/mac
+          zip -r ../mac-${VERSION}.zip .
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: ./build/mac-${{github.ref_name}}.zip
+  export-linux:
+    name: Linux Export
+    runs-on: ubuntu-latest
+    container:
+      image: docker://barichello/godot-ci:mono-4.6.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup
+        run: |
+            mkdir -v -p ~/.local/share/godot/export_templates/
+            mkdir -v -p ~/.config/
+            mv /root/.config/godot ~/.config/godot
+            mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono
+      - name: Linux Build
+        run: |
+          VERSION=${{github.ref_name}}
+          mkdir -v -p build/linux
+          godot -v --headless --export-release "Linux" ./build/linux/$EXPORT_NAME.x86_64
+          cd build/linux
+          zip -r ../linux-${VERSION}.zip  .
+          cd ../../
+          ls build
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: ./build/linux-${{github.ref_name}}.zip
+  release:
+    name: Windows and Linux Release
+    runs-on: ubuntu-latest
+    needs: [export-windows, export-linux]
+    steps:
+      - uses: actions/download-artifact@v4
+        with: 
+            path: artifacts
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+            files: artifacts/**/*
+        env:
+            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

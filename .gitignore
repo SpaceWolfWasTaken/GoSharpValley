@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+.vscode
+import/
+export.cfg
+.translations
+mono/
+data_*/
+mono_crash.*.json
+*.tmp
+.nomedia
+build/
+.github/old-workflows/

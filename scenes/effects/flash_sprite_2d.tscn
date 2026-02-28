@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://74h8xnsmnbhw"]
+
+[ext_resource type="Shader" uid="uid://dpn7cf6vwwc3" path="res://shaders/flash.tres" id="1_pp3sn"]
+[ext_resource type="Script" uid="uid://dkba7oq3673kj" path="res://scenes/effects/FlashSprite2D.cs" id="2_pp3sn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fxuhj"]
+resource_local_to_scene = true
+shader = ExtResource("1_pp3sn")
+shader_parameter/ColorParameter = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
+
+[node name="FlashSprite2D" type="Sprite2D" unique_id=809166048]
+material = SubResource("ShaderMaterial_fxuhj")
+script = ExtResource("2_pp3sn")

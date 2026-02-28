@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://1opdtsc1tl88"]
+
+[ext_resource type="Script" uid="uid://ctorcayygsjda" path="res://scripts/Plant.cs" id="1_fvfks"]
+[ext_resource type="PackedScene" uid="uid://74h8xnsmnbhw" path="res://scenes/effects/flash_sprite_2d.tscn" id="3_0a33w"]
+[ext_resource type="Script" uid="uid://dhrd3arm2h7d0" path="res://resources/PlantRes.cs" id="3_yb5fs"]
+[ext_resource type="Shader" uid="uid://dpn7cf6vwwc3" path="res://shaders/flash.tres" id="4_yb5fs"]
+
+[sub_resource type="Resource" id="Resource_whlcx"]
+script = ExtResource("3_yb5fs")
+metadata/_custom_type_script = "uid://dhrd3arm2h7d0"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_re4db"]
+radius = 2.0
+height = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7bmar"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whlcx"]
+resource_local_to_scene = true
+shader = ExtResource("4_yb5fs")
+shader_parameter/ColorParameter = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
+
+[node name="Plant" type="StaticBody2D" unique_id=1112951004 groups=["Plants"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_fvfks")
+res = SubResource("Resource_whlcx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1068650625]
+shape = SubResource("CapsuleShape2D_re4db")
+
+[node name="CollisionArea" type="Area2D" parent="." unique_id=1842494165]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea" unique_id=2144399424]
+shape = SubResource("CircleShape2D_7bmar")
+
+[node name="FlashSprite2D" parent="." unique_id=809166048 instance=ExtResource("3_0a33w")]
+material = SubResource("ShaderMaterial_whlcx")
+position = Vector2(0, -9)
+hframes = 4
+
+[connection signal="body_entered" from="CollisionArea" to="." method="OnCollisionAreaBodyEntered"]
