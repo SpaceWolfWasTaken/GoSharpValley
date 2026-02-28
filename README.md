@@ -3,6 +3,7 @@
 ## Description
 
 A C# implementation of [ClearCode's](https://www.youtube.com/@ClearCode)  wonderful "Recreate Stardew Valley in Godot & and master advanced Godot concepts" [tutorial](https://www.youtube.com/watch?v=jIKuiUdCsuo).
+
 Certain lines of code have been implemented in a slightly different way for either:
 - Efficiency purposes (e.g. creating helper classes/methods for data, instead of having everything be key-value pairs).
 - Due to differences between C# and GDScript (e.g. using an interface for certain functions in C# while the GDScript equivalent relies on duck typing (although "dynamic" could be used in C# as well instead of relying on interfaces)).
@@ -10,7 +11,9 @@ Certain lines of code have been implemented in a slightly different way for eith
 Naturally, this implementation could be improved upon in many areas.
 
 A workflow has also been created for release automation.
+
 Mac support, while implemented in the ci, is not set for release.
+
 This is due to not having an apple developer account. Meanwhile the steps on the end-user's side to allow an un-signed application to run is unncessarily convoluted and simply unncessary for a project of this scope.
 
 ## Gameplay
